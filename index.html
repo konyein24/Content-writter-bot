@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Script Writer Tool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:#0f172a;
+  color:#e5e7eb;
+}
+.container{
+  max-width:700px;
+  margin:40px auto;
+  padding:24px;
+  background:#020617;
+  border-radius:18px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+h1{text-align:center;margin-bottom:6px;}
+p{text-align:center;color:#94a3b8;font-size:14px;}
+textarea,select,button{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+  border:none;
+  font-size:15px;
+}
+textarea{min-height:90px;}
+button{
+  background:#22c55e;
+  color:#020617;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{background:#16a34a;}
+.copy{background:#38bdf8;}
+.output{
+  margin-top:16px;
+  background:#020617;
+  border:1px solid #1e293b;
+  padding:16px;
+  border-radius:12px;
+  white-space:pre-wrap;
+  font-size:14px;
+}
+.ad-box{
+  margin-top:20px;
+  padding:16px;
+  border:1px dashed #334155;
+  border-radius:12px;
+  text-align:center;
+  color:#64748b;
+  font-size:13px;
+}
+.label{
+  margin-top:16px;
+  font-size:13px;
+  color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>AI Script Writer</h1>
+<p>Title → Ready-to-narrate script prompt</p>
+
+<textarea id="title" placeholder="Enter your title..."></textarea>
+
+<div class="label">Language</div>
+<select id="language">
+  <option value="mm">Burmese (Myanmar)</option>
+  <option value="en">English</option>
+</select>
+
+<div class="label">Script Length</div>
+<select id="length">
+  <option value="short">Short (1–2 minutes)</option>
+  <option value="long">Long (5–8 minutes)</option>
+</select>
+
+<div class="label">Platform</div>
+<select id="platform">
+  <option>YouTube</option>
+  <option>Facebook</option>
+  <option>TikTok</option>
+</select>
+
+<button onclick="generate()">Generate Prompt</button>
+<button class="copy" onclick="copyText()">Copy Prompt</button>
+
+<div id="output" class="output" style="display:none;"></div>
+
+<!-- AdSense Safe Area -->
+<div class="ad-box">
+  Ad Space (AdSense Safe)<br>
+  Place ads here without affecting content
+</div>
+
+</div>
+
+<script>
+function generate(){
+  const title = document.getElementById("title").value.trim();
+  if(!title) return;
+
+  const lang = document.getElementById("language").value;
+  const length = document.getElementById("length").value;
+  const platform = document.getElementById("platform").value;
+
+  let wordCount = length === "short" ? "250–350 words" : "900–1200 words";
+
+  let pacing = `
+Voice-over pacing rules:
+- Use short paragraphs
+- Insert [pause] after impactful lines
+- Clear narration rhythm
+`;
+
+  let prompt = "";
+
+  if(lang === "mm"){
+    prompt = `You are a professional script-writing AI.
+
+Language: Burmese (Myanmar)
+Platform: ${platform}
+Target length: ${wordCount}
+
+Style rules:
+- Cinematic storytelling
+- Emotional but clear
+- Easy voice-over narration
+- Avoid textbook tone
+- No emojis
+- Do not repeat the title
+
+Structure:
+1. Hook (strong opening)
+2. Background
+3. Main story (chronological)
+4. Turning point
+5. Powerful conclusion
+
+${pacing}
+
+TITLE:
+${title}`;
+  } else {
+    prompt = `You are a professional script-writing AI.
+
+Language: English
+Platform: ${platform}
+Target length: ${wordCount}
+
+Style rules:
+- Cinematic storytelling
+- Voice-over friendly
+- Engaging and clear
+- No emojis
+- Do not repeat the title
+
+Structure:
+1. Hook
+2. Background
+3. Main story
+4. Turning point
+5. Strong ending
+
+${pacing}
+
+TITLE:
+${title}`;
+  }
+
+  const out = document.getElementById("output");
+  out.style.display = "block";
+  out.textContent = prompt;
+}
+
+function copyText(){
+  const text = document.getElementById("output").textContent;
+  if(!text) return;
+  navigator.clipboard.writeText(text);
+  alert("Prompt copied!");
+}
+</script>
+
+</body>
+</html>
